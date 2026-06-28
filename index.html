@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       META & SEO
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisualPulse Kenya | Design that speaks. Brands that pulse.</title>
+  <meta name="description" content="VisualPulse Kenya is a Nairobi-based creative agency offering web design, graphic design, branding, UI/UX, and logo design for startups and SMEs across Kenya." />
+  <meta name="keywords" content="web design Kenya, graphic design Nairobi, branding agency Kenya, UI UX design, logo design Nairobi, VisualPulse Kenya" />
+  <meta name="author" content="VisualPulse Kenya" />
+  <meta property="og:title" content="VisualPulse Kenya — Design that speaks. Brands that pulse." />
+  <meta property="og:description" content="Creative web design, branding & graphic design agency based in Nairobi, Kenya." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://visualpulse.co.ke" />
+  <link rel="canonical" href="https://visualpulse.co.ke" />
+
+  <!-- ============================================================
+       FONTS & ICONS
+  ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --navy:      #1A2A3A;
+      --navy-light:#213345;
+      --navy-deep: #111e2b;
+      --cyan:      #00D4FF;
+      --cyan-dim:  rgba(0, 212, 255, 0.12);
+      --gold:      #FFB800;
+      --gold-dim:  rgba(255, 184, 0, 0.15);
+      --white:     #FFFFFF;
+      --off-white: #F0F4F8;
+      --muted:     #8DA0B3;
+      --text:      #CBD8E4;
+
+      --font-display: 'Poppins', sans-serif;
+      --font-body:    'Inter', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-glow: 0 0 40px rgba(0, 212, 255, 0.18);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--navy);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ============================================================
+       UTILITY
+    ============================================================ */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section { padding: 96px 0; }
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .section-header { margin-bottom: 56px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--navy-deep);
+    }
+    .btn-primary:hover {
+      background: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0, 212, 255, 0.35);
+    }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.25);
+      color: var(--white);
+    }
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+    .btn-gold:hover {
+      background: #ffc933;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 184, 0, 0.35);
+    }
+
+    /* reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(17, 30, 43, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.35);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--white);
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--cyan);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-deep);
+      font-size: 1rem;
+    }
+    .logo span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--cyan);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { margin-left: 8px; padding: 10px 20px !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(17,30,43,0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--cyan); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 80px;
+    }
+
+    /* Pulse SVG waves — signature element */
+    .pulse-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 900px;
+      height: 900px;
+      pointer-events: none;
+      opacity: 0.18;
+    }
+    .pulse-ring {
+      fill: none;
+      stroke: var(--cyan);
+      stroke-width: 1.5;
+      transform-origin: 450px 450px;
+    }
+    .pulse-ring:nth-child(1) { animation: pulse-expand 3s ease-out infinite 0s; r: 120; }
+    .pulse-ring:nth-child(2) { animation: pulse-expand 3s ease-out infinite 0.8s; r: 120; }
+    .pulse-ring:nth-child(3) { animation: pulse-expand 3s ease-out infinite 1.6s; r: 120; }
+
+    @keyframes pulse-expand {
+      0%   { r: 120; opacity: 1; }
+      100% { r: 440; opacity: 0; }
+    }
+
+    /* Grid dots */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(0,212,255,0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Gradient overlay */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(0,212,255,0.06) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 50% at 20% 80%, rgba(255,184,0,0.04) 0%, transparent 60%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow .dot {
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: blink 1.6s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.8rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.08;
+      margin-bottom: 24px;
+    }
+    .hero-title .accent { color: var(--cyan); }
+    .hero-title .gold   { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 540px;
+      line-height: 1.8;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--cyan); }
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services { background: var(--navy-deep); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--navy-light);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-md);
+      padding: 36px 32px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover { border-color: rgba(0,212,255,0.2); transform: translateY(-6px); box-shadow: var(--shadow-glow); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 56px; height: 56px;
+      border-radius: var(--radius-sm);
+      background: var(--cyan-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--cyan);
+      margin-bottom: 24px;
+    }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .service-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.75; }
+    .service-features { margin-top: 20px; }
+    .service-features li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .service-features li::before {
+      content: '';
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       PORTFOLIO
+    ============================================================ */
+    #portfolio { background: var(--navy); }
+    .portfolio-filter {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: var(--font-display);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: var(--navy-deep);
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .portfolio-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--navy-light);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: var(--transition);
+    }
+    .portfolio-item:hover { transform: scale(1.02); box-shadow: var(--shadow-glow); }
+    .portfolio-thumb {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    /* Each card gets a unique gradient placeholder */
+    .p1 { background: linear-gradient(135deg, #1a2a3a 0%, #0a3d5c 100%); }
+    .p2 { background: linear-gradient(135deg, #2a1a3a 0%, #4a0a5c 100%); }
+    .p3 { background: linear-gradient(135deg, #1a3a2a 0%, #0a5c3d 100%); }
+    .p4 { background: linear-gradient(135deg, #3a2a1a 0%, #5c3d0a 100%); }
+    .p5 { background: linear-gradient(135deg, #1a1a3a 0%, #0a0a5c 100%); }
+    .p6 { background: linear-gradient(135deg, #3a1a2a 0%, #5c0a3d 100%); }
+
+    .portfolio-icon { font-size: 2.5rem; color: rgba(255,255,255,0.15); }
+    .portfolio-label {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(17,30,43,0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: var(--transition);
+      padding: 24px;
+      text-align: center;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-overlay h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .portfolio-overlay p { font-size: 0.82rem; color: var(--muted); }
+    .portfolio-overlay .tag {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about { background: var(--navy-deep); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card-main {
+      background: var(--navy-light);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card-main::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(0,212,255,0.15), transparent 70%);
+      border-radius: 50%;
+    }
+    .about-card-icon {
+      font-size: 3rem;
+      color: var(--cyan);
+      margin-bottom: 20px;
+    }
+    .about-card-main h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .about-card-main p { font-size: 0.92rem; color: var(--muted); line-height: 1.8; }
+    .about-badge {
+      position: absolute;
+      bottom: -20px; right: 24px;
+      background: var(--gold);
+      color: var(--navy-deep);
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(255,184,0,0.3);
+    }
+
+    .about-values { margin-top: 32px; }
+    .value-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .value-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .value-text h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .value-text p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials { background: var(--navy); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--navy-light);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      transition: var(--transition);
+    }
+    .testimonial-card:hover { border-color: rgba(0,212,255,0.2); transform: translateY(-4px); }
+    .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .testimonial-text::before { content: '\201C'; color: var(--cyan); font-size: 1.4rem; font-style: normal; line-height: 0; vertical-align: -6px; margin-right: 2px; }
+    .testimonial-text::after  { content: '\201D'; color: var(--cyan); font-size: 1.4rem; font-style: normal; line-height: 0; vertical-align: -6px; margin-left: 2px; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy-deep);
+    }
+    .av1 { background: linear-gradient(135deg, var(--cyan), #0099cc); }
+    .av2 { background: linear-gradient(135deg, var(--gold), #e6900a); }
+    .av3 { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+    .author-info h5 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .author-info span { font-size: 0.8rem; color: var(--muted); }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact { background: var(--navy-deep); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .contact-info p { font-size: 0.95rem; color: var(--muted); margin-bottom: 36px; line-height: 1.8; }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .contact-detail-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--cyan-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-text span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .contact-detail-text a, .contact-detail-text p {
+      font-size: 0.95rem;
+      color: var(--white);
+      transition: color var(--transition);
+    }
+    .contact-detail-text a:hover { color: var(--cyan); }
+
+    .cta-buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
+
+    /* Form */
+    .contact-form {
+      background: var(--navy-light);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(141,160,179,0.5); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
+    }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-group select option { background: var(--navy-light); color: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { width: 100%; padding: 16px; font-size: 1rem; justify-content: center; }
+    .form-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+    #form-status {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+      margin-top: 16px;
+    }
+    #form-status.success { background: rgba(37,211,102,0.12); color: #25D366; border: 1px solid rgba(37,211,102,0.2); }
+    #form-status.error   { background: rgba(255,60,60,0.1);   color: #ff6b6b; border: 1px solid rgba(255,60,60,0.2); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--navy-deep);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-brand p { font-size: 0.9rem; color: var(--muted); margin-top: 16px; line-height: 1.8; }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--cyan); }
+
+    .social-links { display: flex; gap: 12px; margin-top: 24px; }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .social-link:hover { background: var(--cyan); border-color: var(--cyan); color: var(--navy-deep); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p, .footer-bottom a {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-bottom a:hover { color: var(--cyan); }
+    .footer-legal { display: flex; gap: 24px; }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 44px; height: 44px;
+      background: var(--cyan);
+      color: var(--navy-deep);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 500;
+      box-shadow: 0 4px 20px rgba(0,212,255,0.3);
+    }
+    #back-to-top.visible { opacity: 1; pointer-events: auto; }
+    #back-to-top:hover { transform: translateY(-4px); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .footer-legal { justify-content: center; }
+      .pulse-bg { width: 600px; height: 600px; }
+    }
+    @media (max-width: 480px) {
+      .hero-ctas { flex-direction: column; }
+      .portfolio-filter { gap: 8px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a href="#hero" class="logo" aria-label="VisualPulse Kenya home">
+        <div class="logo-mark"><i class="fa-solid fa-bolt"></i></div>
+        Visual<span>Pulse</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact" class="btn btn-primary nav-cta">Get a Quote</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile navigation">
+    <a href="#services"      class="mobile-link">Services</a>
+    <a href="#portfolio"     class="mobile-link">Portfolio</a>
+    <a href="#about"         class="mobile-link">About</a>
+    <a href="#testimonials"  class="mobile-link">Testimonials</a>
+    <a href="#contact"       class="mobile-link">Contact</a>
+  </div>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero" aria-label="Hero">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <!-- Pulse rings — brand signature -->
+    <svg class="pulse-bg" aria-hidden="true" viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+      <circle class="pulse-ring" cx="450" cy="450" r="120"/>
+      <circle class="pulse-ring" cx="450" cy="450" r="120"/>
+      <circle class="pulse-ring" cx="450" cy="450" r="120"/>
+    </svg>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal">
+          <span class="dot"></span>
+          Based in Nairobi, Kenya
+        </div>
+
+        <h1 class="hero-title reveal">
+          Design that<br/>
+          <span class="accent">speaks.</span> Brands<br/>
+          that <span class="gold">pulse.</span>
+        </h1>
+
+        <p class="hero-sub reveal">
+          We help Kenyan startups and businesses build visual identities and digital experiences that cut through the noise — from a single logo to a full brand ecosystem.
+        </p>
+
+        <div class="hero-ctas reveal">
+          <a href="#contact" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Start a Project
+          </a>
+          <a href="#portfolio" class="btn btn-outline">
+            <i class="fa-solid fa-eye"></i> View Our Work
+          </a>
+        </div>
+
+        <div class="hero-stats reveal">
+          <div class="stat-item">
+            <div class="stat-number">80<span>+</span></div>
+            <div class="stat-label">Projects Delivered</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">60<span>+</span></div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5<span>★</span></div>
+            <div class="stat-label">Average Rating</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4<span>yrs</span></div>
+            <div class="stat-label">In Business</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SERVICES
+  ============================================================ -->
+  <section id="services" class="section" aria-label="Services">
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="section-label">What We Do</span>
+        <h2 class="section-title">Creative services built<br/>for Kenyan businesses</h2>
+        <p class="section-sub">From pixels to print, we craft every touchpoint to make your brand impossible to ignore.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Web Design & Development</h3>
+          <p>Stunning, fast websites that turn visitors into customers. Built mobile-first for Kenyan audiences.</p>
+          <ul class="service-features">
+            <li>Landing pages & portfolio sites</li>
+            <li>E-commerce stores</li>
+            <li>WordPress & custom builds</li>
+            <li>SEO-optimised structure</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-palette"></i></div>
+          <h3>Graphic Design</h3>
+          <p>Visuals that stop the scroll — social media graphics, flyers, brochures, and marketing collateral.</p>
+          <ul class="service-features">
+            <li>Social media content</li>
+            <li>Print & digital marketing</li>
+            <li>Packaging design</li>
+            <li>Pitch decks & presentations</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-gem"></i></div>
+          <h3>Brand Identity & Strategy</h3>
+          <p>A complete brand system — from strategy to guidelines — that tells your story consistently.</p>
+          <ul class="service-features">
+            <li>Brand strategy & positioning</li>
+            <li>Colour, type & voice systems</li>
+            <li>Full brand guidelines</li>
+            <li>Rebranding projects</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <h3>UI/UX Design</h3>
+          <p>Intuitive digital experiences backed by user research and tested on real Kenyan users.</p>
+          <ul class="service-features">
+            <li>App & web interface design</li>
+            <li>User flow mapping</li>
+            <li>Prototyping & wireframing</li>
+            <li>Usability testing</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-star"></i></div>
+          <h3>Logo Design</h3>
+          <p>Distinctive logos built to scale — from a business card to a Nairobi billboard.</p>
+          <ul class="service-features">
+            <li>3 concept directions</li>
+            <li>All file formats (SVG, PNG, PDF)</li>
+            <li>Light & dark variations</li>
+            <li>Unlimited revisions</li>
+          </ul>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <h3>Digital Marketing Assets</h3>
+          <p>Campaign-ready assets for Meta, TikTok, and Google — sized perfectly for every platform.</p>
+          <ul class="service-features">
+            <li>Ad creative design</li>
+            <li>Email newsletter templates</li>
+            <li>Content calendar design</li>
+            <li>Video thumbnail design</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PORTFOLIO
+  ============================================================ -->
+  <section id="portfolio" class="section" aria-label="Portfolio">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Our Work</span>
+        <h2 class="section-title">Projects we're proud of</h2>
+        <p class="section-sub">A selection of brands, sites, and campaigns we've built for Kenyan businesses.</p>
+      </div>
+
+      <div class="portfolio-filter reveal" role="group" aria-label="Portfolio filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Web Design</button>
+        <button class="filter-btn">Branding</button>
+        <button class="filter-btn">Graphic Design</button>
+        <button class="filter-btn">UI/UX</button>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <div class="portfolio-item reveal">
+          <div class="portfolio-thumb p1">
+            <i class="fa-solid fa-store portfolio-icon"></i>
+            <span class="portfolio-label">Web Design</span>
+          </div>
+          <div class="portfolio-overlay">
+            <span class="tag">Web Design</span>
+            <h4>Nairobi Fashion Hub</h4>
+            <p>E-commerce site for a Westlands-based boutique. +120% online sales in 3 months.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <div class="portfolio-thumb p2">
+            <i class="fa-solid fa-gem portfolio-icon"></i>
+            <span class="portfolio-label">Branding</span>
+          </div>
+          <div class="portfolio-overlay">
+            <span class="tag">Brand Identity</span>
+            <h4>Savanna Sips</h4>
+            <p>Full brand identity for a Kenyan craft beverage startup. Logo, packaging & guidelines.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <div class="portfolio-thumb p3">
+            <i class="fa-solid fa-mobile-screen portfolio-icon"></i>
+            <span class="portfolio-label">UI/UX</span>
+          </div>
+          <div class="portfolio-overlay">
+            <span class="tag">UI/UX Design</span>
+            <h4>PesaFlow App</h4>
+            <p>Fintech app UI redesign. Reduced drop-off by 40% in user onboarding flow.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <div class="portfolio-thumb p4">
+            <i class="fa-solid fa-building portfolio-icon"></i>
+            <span class="portfolio-label">Branding</span>
+          </div>
+          <div class="portfolio-overlay">
+            <span class="tag">Brand Identity</span>
+            <h4>Summit Realty</h4>
+            <p>Corporate rebrand for a Nairobi property firm. Logo, stationery & website.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <div class="portfolio-thumb p5">
+            <i class="fa-solid fa-utensils portfolio-icon"></i>
+            <span class="portfolio-label">Graphic Design</span>
+          </div>
+          <div class="portfolio-overlay">
+            <span class="tag">Graphic Design</span>
+            <h4>Mama's Kitchen</h4>
+            <p>Social media campaign for a Mombasa restaurant chain. 5× engagement increase.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal">
+          <div class="portfolio-thumb p6">
+            <i class="fa-solid fa-laptop-code portfolio-icon"></i>
+            <span class="portfolio-label">Web Design</span>
+          </div>
+          <div class="portfolio-overlay">
+            <span class="tag">Web Design</span>
+            <h4>KiliTech Solutions</h4>
+            <p>SaaS landing page for a tech startup. A/B tested, conversion-optimised.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about" class="section" aria-label="About VisualPulse Kenya">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-visual reveal">
+          <div class="about-card-main">
+            <div class="about-card-icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3>We make your brand impossible to ignore</h3>
+            <p>VisualPulse Kenya was born in Nairobi out of a simple frustration: too many great businesses were invisible online. We exist to change that — one brand at a time.</p>
+          </div>
+          <div class="about-badge">
+            <i class="fa-solid fa-location-dot"></i> Proudly Nairobi-Made
+          </div>
+
+          <div class="about-values">
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-rocket"></i></div>
+              <div class="value-text">
+                <h4>Speed Without Compromise</h4>
+                <p>Fast turnarounds — most projects delivered in 7–14 days.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-handshake"></i></div>
+              <div class="value-text">
+                <h4>Built for Kenyan Context</h4>
+                <p>We understand M-Pesa, local SEO, and what resonates with East African audiences.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon"><i class="fa-solid fa-infinity"></i></div>
+              <div class="value-text">
+                <h4>Long-Term Partners</h4>
+                <p>We grow with you — with ongoing support, maintenance, and strategy.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text reveal">
+          <span class="section-label">About Us</span>
+          <h2 class="section-title">Creative minds.<br/>Kenyan roots.</h2>
+          <p style="color: var(--muted); line-height: 1.9; margin-bottom: 24px;">We're a tight-knit team of designers, developers, and strategists who believe that great design isn't a luxury — it's a competitive advantage. Every SME and startup in Kenya deserves a brand that can go head-to-head with the big players.</p>
+          <p style="color: var(--muted); line-height: 1.9; margin-bottom: 36px;">From our studio in Nairobi, we've helped over 60 businesses across Kenya — from Mombasa tech startups to Kisumu agribusinesses — find their visual voice and own it.</p>
+          <a href="#contact" class="btn btn-primary">
+            <i class="fa-solid fa-comments"></i> Let's Talk About Your Brand
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section id="testimonials" class="section" aria-label="Client testimonials">
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">What our clients say</h2>
+        <p class="section-sub">Real feedback from real Kenyan businesses who trusted us with their brand.</p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">VisualPulse completely transformed how our brand looks online. Our website went from something we were embarrassed to share to something we send to every client. Sales enquiries through the website doubled within two months.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar av1">AK</div>
+            <div class="author-info">
+              <h5>Amina Kariuki</h5>
+              <span>CEO, Summit Realty Nairobi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">The logo and brand identity they created for Savanna Sips is everything we dreamed of. They listened carefully, delivered fast, and the files were complete — no back-and-forth asking for missing formats. Very professional team.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar av2">JO</div>
+            <div class="author-info">
+              <h5>James Otieno</h5>
+              <span>Founder, Savanna Sips</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">Working with VisualPulse on our app UI was seamless. They understood our users — young Kenyans on mobile — and designed an experience that actually works. Our onboarding completion rate went up by 40%. Worth every shilling.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar av3">FM</div>
+            <div class="author-info">
+              <h5>Faith Mwangi</h5>
+              <span>Product Lead, PesaFlow</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact" class="section" aria-label="Contact VisualPulse Kenya">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Ready to build something<br/>great together?</h2>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Contact info -->
+        <div class="contact-info reveal">
+          <h3>Let's start a conversation</h3>
+          <p>Tell us about your project and we'll get back to you within 24 hours with ideas and a no-obligation quote.</p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-detail-text">
+              <span>Phone</span>
+              <a href="tel:+254745516828">+254 745 516 828</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="contact-detail-text">
+              <span>WhatsApp</span>
+              <a href="https://wa.me/254745516828?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20design%20project" target="_blank" rel="noopener noreferrer">+254 745 516 828</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-detail-text">
+              <span>Email</span>
+              <a href="mailto:aligufu22@gmail.com">aligufu22@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-detail-text">
+              <span>Location</span>
+              <p>Langata, Nairobi, Kenya</p>
+            </div>
+          </div>
+
+          <div class="cta-buttons">
+            <a href="https://wa.me/254745516828?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20a%20design%20project" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+            <a href="tel:+254745516828" class="btn btn-outline">
+              <i class="fa-solid fa-phone"></i> Call Us Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact form -->
+        <div class="contact-form reveal" role="form" aria-label="Project enquiry form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Wanjiku" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="jane@company.co.ke" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" placeholder="+254 7XX XXX XXX" autocomplete="tel" />
+            </div>
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service">
+                <option value="" disabled selected>Select a service…</option>
+                <option>Web Design & Development</option>
+                <option>Logo Design</option>
+                <option>Brand Identity</option>
+                <option>Graphic Design</option>
+                <option>UI/UX Design</option>
+                <option>Full Package</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Approximate Budget</label>
+            <select id="budget" name="budget">
+              <option value="" disabled selected>Select a range…</option>
+              <option>Under KES 20,000</option>
+              <option>KES 20,000 – 50,000</option>
+              <option>KES 50,000 – 100,000</option>
+              <option>KES 100,000 – 250,000</option>
+              <option>KES 250,000+</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Tell Us About Your Project</label>
+            <textarea id="message" name="message" placeholder="What are you building, who is your audience, what do you need?" required></textarea>
+          </div>
+
+          <button type="button" class="btn btn-primary form-submit" id="submit-btn" onclick="handleSubmit()">
+            <i class="fa-solid fa-paper-plane"></i> Send Enquiry
+          </button>
+          <div id="form-status" role="alert"></div>
+          <p class="form-note"><i class="fa-solid fa-lock" style="color:var(--cyan);margin-right:4px;"></i>Your information is private. We respond within 24 hours.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <div class="logo-mark"><i class="fa-solid fa-bolt"></i></div>
+            Visual<span>Pulse</span>
+          </a>
+          <p>Nairobi-based creative agency helping Kenyan startups and SMEs build brands and digital experiences that drive real growth.</p>
+          <div class="social-links" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://wa.me/254745516828" class="social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Web Design</a></li>
+            <li><a href="#services">Graphic Design</a></li>
+            <li><a href="#services">Brand Identity</a></li>
+            <li><a href="#services">UI/UX Design</a></li>
+            <li><a href="#services">Logo Design</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Get a Quote</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+254745516828">+254 745 516 828</a></li>
+            <li><a href="mailto:aligufu22@gmail.com">aligufu22@gmail.com</a></li>
+            <li><a href="https://wa.me/254745516828" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></li>
+            <li style="color:var(--muted);font-size:0.9rem;">Langata, Nairobi</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> VisualPulse Kenya. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Back to top -->
+  <button id="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- Dynamic year ---- */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ---- Navbar scroll behaviour ---- */
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      navbar.classList.toggle('scrolled', y > 50);
+      backToTop.classList.toggle('visible', y > 400);
+    }, { passive: true });
+
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ---- Hamburger / mobile menu ---- */
+    const hamburger   = document.getElementById('hamburger-btn');
+    const mobileMenu  = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function closeMobileMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+    /* ---- Reveal on scroll ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger siblings
+          const siblings = [...entry.target.parentElement.querySelectorAll('.reveal:not(.visible)')];
+          const idx = siblings.indexOf(entry.target);
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, Math.min(idx * 80, 240));
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ---- Portfolio filters ---- */
+    const filterBtns  = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        // In production, filter .portfolio-item by data-category attribute
+      });
+    });
+
+    /* ---- Contact form ---- */
+    function handleSubmit() {
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status  = document.getElementById('form-status');
+      const btn     = document.getElementById('submit-btn');
+
+      if (!name || !email || !message) {
+        status.className = 'error';
+        status.style.display = 'block';
+        status.textContent = '⚠ Please fill in your name, email, and message.';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.className = 'error';
+        status.style.display = 'block';
+        status.textContent = '⚠ Please enter a valid email address.';
+        return;
+      }
+
+      // Simulate sending
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        status.className = 'success';
+        status.style.display = 'block';
+        status.textContent = '✓ Message sent! We\'ll get back to you within 24 hours.';
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Sent!';
+        btn.style.background = '#25D366';
+
+        // Reset after 4s
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Enquiry';
+          btn.disabled = false;
+          btn.style.background = '';
+        }, 4000);
+      }, 1600);
+    }
+
+    /* ---- Smooth active nav link highlighting ---- */
+    const sections  = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+      });
+      navAnchors.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--white)' : '';
+      });
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
